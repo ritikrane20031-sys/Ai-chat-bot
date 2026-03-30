@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dental AI Demo</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #chat { margin-top: 20px; line-height: 1.6; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h2>🦷 Dental Reception AI Demo</h2>
+<button onclick="startDemo()">Start Demo</button>
+
+<div id="chat"></div>
+
+<script>
+const data = {
+  "greeting": {
+    "opening_message": "Hello, thank you for calling Healthcare on Collins. This is your virtual assistant. How can I help you today?"
+  }
+};
+
+function speak(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 1;
+  window.speechSynthesis.speak(speech);
+}
+
+function addMessage(text) {
+  const chat = document.getElementById("chat");
+  chat.innerHTML += "<br>" + text;
+}
+
+function startDemo() {
+  document.getElementById("chat").innerHTML = "";
+
+  // Step 1 - Greeting
+  addMessage("🤖 AI: " + data.greeting.opening_message);
+  speak(data.greeting.opening_message);
+
+  setTimeout(() => {
+    addMessage("<br>👤 User: I want to book an appointment");
+  }, 2000);
+
+  setTimeout(() => {
+    let msg = "May I have your full name, please?";
+    addMessage("🤖 AI: " + msg);
+    speak(msg);
+  }, 4000);
+
+  setTimeout(() => {
+    addMessage("<br>👤 User: John Smith");
+  }, 6000);
+
+  setTimeout(() => {
+    let msg = "What date would you prefer for your appointment?";
+    addMessage("🤖 AI: " + msg);
+    speak(msg);
+  }, 8000);
+
+  setTimeout(() => {
+    addMessage("<br>👤 User: Tomorrow");
+  }, 10000);
+
+  setTimeout(() => {
+    let msg = "What time works best for you?";
+    addMessage("🤖 AI: " + msg);
+    speak(msg);
+  }, 12000);
+
+  setTimeout(() => {
+    addMessage("<br>👤 User: 11 AM");
+  }, 14000);
+
+  setTimeout(() => {
+    let msg = "Great, your appointment is booked for tomorrow at 11 AM. You will receive a confirmation shortly.";
+    addMessage("🤖 AI: " + msg);
+    speak(msg);
+  }, 16000);
+}
+</script>
+
+</body>
+</html>
