@@ -2,196 +2,631 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Dental AI Assistant</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🦷 SmileCare Dental AI Assistant</title>
+  <!-- Font Awesome Icons (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: modern clean font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
-    body {
+    * {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(to right, #d9f0ff, #eef7ff);
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #e0f0ff 0%, #d9e9fa 100%);
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      padding: 1rem;
     }
 
+    /* Chatbot Container */
     .chat-container {
-      width: 380px;
-      height: 600px;
-      background: #fff;
-      border-radius: 20px;
+      width: 100%;
+      max-width: 550px;
+      height: 85vh;
+      max-height: 780px;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
       overflow: hidden;
+      transition: all 0.2s ease;
     }
 
-    .header {
-      background: #0077b6;
+    /* Header */
+    .chat-header {
+      background: #0f2b3d;
       color: white;
-      padding: 15px;
-      text-align: center;
-      font-weight: bold;
-      font-size: 18px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .chat-box {
+    .chat-header i {
+      font-size: 2rem;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .header-text {
       flex: 1;
-      padding: 15px;
+    }
+
+    .header-text h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .header-text p {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .reset-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reset-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(0.96);
+    }
+
+    /* Messages Area */
+    .chat-messages {
+      flex: 1;
       overflow-y: auto;
+      padding: 1.2rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0.9rem;
+      background: #f9fbfd;
     }
 
-    .message {
-      padding: 10px 14px;
-      border-radius: 15px;
-      max-width: 75%;
-      font-size: 14px;
+    /* Custom scroll */
+    .chat-messages::-webkit-scrollbar {
+      width: 5px;
     }
 
-    .bot {
+    .chat-messages::-webkit-scrollbar-track {
       background: #e9ecef;
-      align-self: flex-start;
+      border-radius: 10px;
     }
 
-    .user {
-      background: #0077b6;
-      color: white;
-      align-self: flex-end;
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: #b9cadb;
+      border-radius: 10px;
     }
 
-    .footer {
+    /* Message Bubbles */
+    .message {
       display: flex;
-      border-top: 1px solid #ddd;
+      max-width: 85%;
+      animation: fadeSlideUp 0.2s ease-out;
     }
 
-    input {
-      flex: 1;
-      border: none;
-      padding: 12px;
-      font-size: 14px;
-      outline: none;
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    button {
-      background: #0077b6;
+    .user-message {
+      align-self: flex-end;
+      justify-content: flex-end;
+    }
+
+    .bot-message {
+      align-self: flex-start;
+      justify-content: flex-start;
+    }
+
+    .bubble {
+      padding: 0.7rem 1rem;
+      border-radius: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      font-weight: 500;
+      word-break: break-word;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+    }
+
+    .user-bubble {
+      background: #1e6f5c;
       color: white;
-      border: none;
-      padding: 12px 16px;
-      cursor: pointer;
+      border-bottom-right-radius: 0.3rem;
     }
 
-    button:hover {
-      background: #005f8a;
+    .bot-bubble {
+      background: white;
+      border: 1px solid #e2edf2;
+      color: #1e2a36;
+      border-bottom-left-radius: 0.3rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    /* Quick reply chips section */
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    .chip {
+      background: #ecf7f2;
+      border: none;
+      color: #1f5e50;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.45rem 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .chip i {
+      font-size: 0.7rem;
+    }
+
+    .chip:hover {
+      background: #d1eee4;
+      transform: translateY(-2px);
+    }
+
+    /* Input area */
+    .chat-input-area {
+      background: white;
+      border-top: 1px solid #e3eef3;
+      padding: 0.8rem 1rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      border: 1px solid #cbdde6;
+      border-radius: 2rem;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: 0.2s;
+      background: #ffffff;
+    }
+
+    .chat-input-area input:focus {
+      border-color: #1e6f5c;
+      box-shadow: 0 0 0 2px rgba(30,111,92,0.2);
+    }
+
+    .chat-input-area button {
+      background: #1e6f5c;
+      border: none;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 44px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-input-area button:hover:not(:disabled) {
+      background: #0e5545;
+      transform: scale(0.96);
+    }
+
+    .chat-input-area button:disabled {
+      background: #b3cfc6;
+      cursor: not-allowed;
+    }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.6rem 1rem;
+    }
+
+    .typing-indicator span {
+      width: 7px;
+      height: 7px;
+      background: #8da3b3;
+      border-radius: 50%;
+      animation: blink 1.2s infinite ease;
+    }
+
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes blink {
+      0%, 60%, 100% { opacity: 0.4; transform: translateY(0);}
+      30% { opacity: 1; transform: translateY(-4px);}
+    }
+
+    /* footer note */
+    .footer-note {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #8ca3b5;
+      padding: 6px 10px;
+      background: #f9fbfd;
+    }
+
+    button, .chip {
+      user-select: none;
     }
   </style>
 </head>
-
 <body>
-
 <div class="chat-container">
-  <div class="header">🦷 Dental AI Assistant</div>
+  <div class="chat-header">
+    <i class="fas fa-tooth"></i>
+    <div class="header-text">
+      <h2>SmileCare Dental AI</h2>
+      <p>✨ 24/7 assistant | Appointments & Info</p>
+    </div>
+    <button class="reset-btn" id="resetChatBtn" aria-label="New conversation">
+      <i class="fas fa-arrow-rotate-right"></i>
+    </button>
+  </div>
 
-  <div class="chat-box" id="chatBox"></div>
+  <div class="chat-messages" id="chatMessages">
+    <!-- messages will appear here dynamically -->
+  </div>
 
-  <div class="footer">
-    <input type="text" id="input" placeholder="Type your message..." />
-    <button onclick="sendMessage()">Send</button>
+  <div class="chat-input-area">
+    <input type="text" id="userInput" placeholder="Ask about appointments, hours, insurance..." autocomplete="off">
+    <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+  </div>
+  <div class="footer-note">
+    <i class="fas fa-shield-alt"></i> Secure & confidential | Emergency: (555) 123-4567
   </div>
 </div>
 
 <script>
-  const chatBox = document.getElementById("chatBox");
+  // ---------- DOM elements ----------
+  const messagesContainer = document.getElementById('chatMessages');
+  const userInput = document.getElementById('userInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const resetBtn = document.getElementById('resetChatBtn');
 
-  function speak(text) {
-    if ('speechSynthesis' in window) {
-      const speech = new SpeechSynthesisUtterance(text);
-      speech.lang = "en-US";
-      window.speechSynthesis.speak(speech);
+  // ---------- Chat state & context for booking flow ----------
+  let chatContext = null;           // 'awaiting_datetime' or 'awaiting_contact'
+  let tempBooking = {
+    datetime: null,
+    contact: null
+  };
+  let isBotResponding = false;      // disable input during bot reply simulation
+
+  // ---------- Helper: Add message to UI ----------
+  function addMessage(text, sender, isHtml = false) {
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message');
+    messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+
+    const bubble = document.createElement('div');
+    bubble.classList.add('bubble');
+    bubble.classList.add(sender === 'user' ? 'user-bubble' : 'bot-bubble');
+
+    if (isHtml) {
+      bubble.innerHTML = text;
+    } else {
+      bubble.textContent = text;
+    }
+
+    messageDiv.appendChild(bubble);
+    messagesContainer.appendChild(messageDiv);
+    scrollToBottom();
+  }
+
+  // remove typing indicator if present
+  let typingElement = null;
+  function removeTypingIndicator() {
+    if (typingElement && typingElement.parentNode) {
+      typingElement.remove();
+      typingElement = null;
     }
   }
 
-  function addMessage(text, sender) {
-    const div = document.createElement("div");
-    div.classList.add("message", sender);
-    div.innerText = text;
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
+  function showTypingIndicator() {
+    removeTypingIndicator();
+    const indicatorDiv = document.createElement('div');
+    indicatorDiv.classList.add('message', 'bot-message');
+    const indicatorBubble = document.createElement('div');
+    indicatorBubble.classList.add('bubble', 'bot-bubble', 'typing-indicator');
+    indicatorBubble.innerHTML = `<span></span><span></span><span></span>`;
+    indicatorDiv.appendChild(indicatorBubble);
+    messagesContainer.appendChild(indicatorDiv);
+    typingElement = indicatorDiv;
+    scrollToBottom();
   }
 
-  function botReply(text) {
-    addMessage(text, "bot");
-    speak(text);
+  function scrollToBottom() {
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
   }
 
-  function sendMessage() {
-    const input = document.getElementById("input");
-    const text = input.value.trim();
-
-    if (text === "") return;
-
-    addMessage(text, "user");
-    input.value = "";
-
-    setTimeout(() => {
-      handleAI(text);
-    }, 800);
+  // Disable/enable input during bot response
+  function setInputEnabled(enabled) {
+    userInput.disabled = !enabled;
+    sendBtn.disabled = !enabled;
+    if (enabled) userInput.focus();
   }
 
-  // Simple AI Logic
-  let step = 0;
-  let userData = {};
+  // ---------- Core intent detection (general knowledge) ----------
+  function detectGeneralIntent(message) {
+    const lowerMsg = message.toLowerCase();
+    // Greetings / Small talk
+    if (lowerMsg.match(/^(hi|hello|hey|good morning|good afternoon|greetings|hola)/i)) {
+      return "👋 Hello! I’m your SmileCare Dental assistant. Need help with appointments, services, or hours? Just ask! 😊";
+    }
+    if (lowerMsg.match(/thanks|thank you|ty|appreciate/i)) {
+      return "You're very welcome! 😁 Keep smiling, and let me know if you need anything else.";
+    }
+    if (lowerMsg.match(/bye|goodbye|see you|exit/i)) {
+      return "Thanks for chatting! Stay healthy and keep smiling. 👋 Feel free to come back anytime!";
+    }
+    // Hours
+    if (lowerMsg.match(/hour|open|closing|when (are|do) you|timing|schedule|operating/i)) {
+      return "🕒 **Clinic Hours**\n• Mon–Fri: 9:00 AM – 7:00 PM\n• Saturday: 9:00 AM – 4:00 PM\n• Sunday: Closed (emergency line available)";
+    }
+    // Location / address
+    if (lowerMsg.match(/location|address|where are you|clinic found|directions|near me/i)) {
+      return "📍 **SmileCare Dental**\n123 Smile Avenue, Dental District, Cityville\n🗺️ Free parking & wheelchair accessible. Call us for directions!";
+    }
+    // Services offered
+    if (lowerMsg.match(/services|treatment|offer|do you do|dental care|cleanings|root canal|crown|bridge|whitening|implant|orthodontics/i)) {
+      return "🦷 **Our Services**\n• General checkups & cleanings\n• Teeth whitening & veneers\n• Root canal therapy\n• Crowns, bridges & implants\n• Orthodontics (braces & Invisalign)\n• Emergency dental care";
+    }
+    // Emergency
+    if (lowerMsg.match(/emergency|urgent|pain|toothache|swelling|broken tooth|cracked|accident/i)) {
+      return "🚨 **Dental Emergency**\nCall our emergency hotline: **(555) 123-4567**\nOr visit our clinic immediately. We prioritize dental emergencies!";
+    }
+    // Insurance
+    if (lowerMsg.match(/insurance|coverage|dental plan|accept insurance|delta|metlife|cigna|aetna|financing/i)) {
+      return "💳 **Insurance & Payment**\nWe accept Delta Dental, MetLife, Cigna, Aetna, and many PPO plans. We also offer flexible financing (CareCredit). Contact our front desk for a coverage check!";
+    }
+    // Pricing / cost
+    if (lowerMsg.match(/price|cost|how much|fee|charge|payment|cleaning cost|filling cost|affordable/i)) {
+      return "💰 **Price estimates**\n• Routine Cleaning: $89\n• X-rays (full set): $35\n• Fillings: $150–$300\n• Whitening: $299\n• Crown: $950–$1,400\n*Exact cost depends on insurance & evaluation. Call for detailed quote!*";
+    }
+    // Dentists / doctors info
+    if (lowerMsg.match(/dentist|doctor|dr\.|specialist|experience|who works|provider/i)) {
+      return "🩺 **Our Dental Team**\n👩‍⚕️ Dr. Emily Smith (General & Cosmetic)\n👨‍⚕️ Dr. James Lee (Orthodontics & Implants)\nBoth have 20+ years of excellence and patient-centered approach.";
+    }
+    // fallback
+    return null;
+  }
 
-  function handleAI(text) {
-    text = text.toLowerCase();
+  // ---------- Cancel handler ----------
+  function handleCancel() {
+    if (chatContext !== null) {
+      chatContext = null;
+      tempBooking = { datetime: null, contact: null };
+      return "✅ Booking cancelled. How can I assist you today? Feel free to ask about services, hours, or start a new appointment.";
+    } else {
+      return "ℹ️ You don't have any active booking process. Just tell me what you need! 😊";
+    }
+  }
 
-    if (step === 0) {
-      if (text.includes("appointment") || text.includes("book")) {
-        step = 1;
-        botReply("May I have your full name, please?");
-      } else {
-        botReply("I can help you book an appointment. Please say 'book appointment'.");
+  // Start booking flow (only if no active context)
+  function startBookingFlow() {
+    if (chatContext !== null) {
+      return "⚠️ You already have a booking in progress. Type 'cancel' to reset or continue providing the requested info.";
+    }
+    chatContext = 'awaiting_datetime';
+    return "📅 **Let's schedule your appointment!**\nPlease tell me your **preferred date and time** (e.g., 'Friday 10 AM', 'March 12 at 2:30 PM'). I'll note your request and our team will confirm shortly.\n\n*Type 'cancel' to abort.*";
+  }
+
+  // Helper: general answer with reminder if context active (without consuming context)
+  function answerWithReminder(generalResponse) {
+    let reminder = "";
+    if (chatContext === 'awaiting_datetime') {
+      reminder = "\n\n⏳ *Booking reminder: Please provide your preferred date/time to schedule, or type 'cancel'.*";
+    } else if (chatContext === 'awaiting_contact') {
+      reminder = "\n\n📞 *Booking reminder: We still need your name & phone number to confirm appointment. Type 'cancel' to abort.*";
+    }
+    return generalResponse + reminder;
+  }
+
+  // ---------- Core bot response logic (sync, will be wrapped with delay) ----------
+  function getBotReply(userMessage) {
+    const trimmedMsg = userMessage.trim();
+    if (trimmedMsg === "") return "Please type a message. I'm here to help! 😊";
+
+    // 1) Cancel keyword always first (priority)
+    if (/cancel|abort|stop booking|nevermind/i.test(trimmedMsg)) {
+      return handleCancel();
+    }
+
+    // 2) Explicit booking intent (schedule, appointment, book, make appointment)
+    if (/appointment|book|schedule|reserve|make an appointment|booking/i.test(trimmedMsg)) {
+      return startBookingFlow();
+    }
+
+    // 3) Manage active contexts: awaiting_datetime or awaiting_contact
+    if (chatContext === 'awaiting_datetime') {
+      // First check if this message is a general query (hours, services, etc.) -> answer + reminder
+      const general = detectGeneralIntent(trimmedMsg);
+      if (general) {
+        return answerWithReminder(general);
       }
+      // otherwise treat as date/time submission
+      const datetime = trimmedMsg;
+      tempBooking.datetime = datetime;
+      chatContext = 'awaiting_contact';
+      return `✅ Got it: *"${datetime}"*. \n\nNow please provide your **full name & phone number** so we can finalize the appointment request. (Example: 'John Doe, 555-123-4567') \n\nWe will contact you soon to confirm. Type 'cancel' to stop.`;
     }
 
-    else if (step === 1) {
-      userData.name = text;
-      step = 2;
-      botReply("What date would you prefer?");
+    if (chatContext === 'awaiting_contact') {
+      // Check if user asks unrelated general query
+      const general = detectGeneralIntent(trimmedMsg);
+      if (general) {
+        return answerWithReminder(general);
+      }
+      // otherwise treat as contact info
+      const contactInfo = trimmedMsg;
+      tempBooking.contact = contactInfo;
+      const confirmationMsg = `📞 **Appointment request received!** \n\n🙋‍♂️ Name/Contact: ${contactInfo}\n📅 Requested time: ${tempBooking.datetime}\n\n🎉 Our reception team will reach out within 2 hours to confirm your slot. Is there anything else I can help with? (e.g., directions, insurance)`;
+      // reset booking flow
+      chatContext = null;
+      const bookingData = { ...tempBooking };
+      tempBooking = { datetime: null, contact: null };
+      return confirmationMsg;
     }
 
-    else if (step === 2) {
-      userData.date = text;
-      step = 3;
-      botReply("What time works best for you?");
+    // 4) No active context -> normal intent detection
+    const generalReply = detectGeneralIntent(trimmedMsg);
+    if (generalReply) {
+      return generalReply;
     }
 
-    else if (step === 3) {
-      userData.time = text;
-      step = 4;
-      botReply(`Great ${userData.name}, your appointment is booked on ${userData.date} at ${userData.time}.`);
-    }
-
-    else {
-      botReply("Your session is complete. Thank you!");
-    }
+    // 5) Fallback if nothing matched
+    return "🤔 I'm not sure about that. You can ask me:\n• Clinic hours / location\n• Services & pricing\n• Appointment booking\n• Insurance & emergencies\n• Type 'cancel' to reset any process.";
   }
 
-  // Enter key support
-  document.getElementById("input").addEventListener("keypress", function(e) {
-    if (e.key === "Enter") {
-      sendMessage();
+  // ---------- Send message & simulate typing (full working UX) ----------
+  async function sendUserMessage() {
+    if (isBotResponding) return;
+    const message = userInput.value.trim();
+    if (message === "") return;
+
+    // Add user message to UI
+    addMessage(message, 'user');
+    userInput.value = "";
+    setInputEnabled(false);
+    isBotResponding = true;
+
+    // Show typing indicator from bot
+    showTypingIndicator();
+
+    // Simulate realistic thinking time (400-800ms)
+    setTimeout(() => {
+      // Remove typing indicator
+      removeTypingIndicator();
+
+      // Get bot reply based on current context and message
+      const botReplyText = getBotReply(message);
+      // Support HTML line breaks
+      const formattedReply = botReplyText.replace(/\n/g, '<br>');
+      addMessage(formattedReply, 'bot', true);
+
+      // Re-enable input
+      setInputEnabled(true);
+      isBotResponding = false;
+      scrollToBottom();
+    }, 500);
+  }
+
+  // ---------- Quick reply generation (add chips dynamically after bot messages OR persistent) ----------
+  // We will attach quick replies inside the chat input area or as a toolbar. But better: have floating quick reply row below input? 
+  // To enhance UX: add dynamic quick reply set in a dedicated area after each bot message? Actually we inject a static quick bar after the input?
+  // For simplicity but full working, we'll prepend a quick-reply row right above input area inside the chat-input-area? 
+  // Let's create a separate div for quick replies inside the chat container but above input for more convenience.
+  // For better design, I will insert a <div class="quick-replies" id="quickReplies"> inside between messages and input. 
+  // Then attach handlers.  (Enhance without overwhelming)
+  
+  // Insert quick replies row dynamically after DOM ready.
+  function buildQuickRepliesPanel() {
+    const quickDiv = document.createElement('div');
+    quickDiv.className = 'quick-replies';
+    quickDiv.id = 'quickRepliesPanel';
+    const buttonsData = [
+      { text: "🕒 Hours", icon: "far fa-clock", intent: "What are your hours?" },
+      { text: "📍 Location", icon: "fas fa-location-dot", intent: "Clinic location" },
+      { text: "🦷 Services", icon: "fas fa-tooth", intent: "What dental services do you offer?" },
+      { text: "📅 Book Appointment", icon: "far fa-calendar-check", intent: "book appointment" },
+      { text: "🚨 Emergency", icon: "fas fa-ambulance", intent: "Emergency dental care" },
+      { text: "💰 Insurance", icon: "fas fa-credit-card", intent: "Do you accept insurance?" }
+    ];
+    buttonsData.forEach(btn => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.innerHTML = `<i class="${btn.icon}"></i> ${btn.text}`;
+      chip.addEventListener('click', () => {
+        if (isBotResponding) return;
+        userInput.value = btn.intent;
+        sendUserMessage();
+      });
+      quickDiv.appendChild(chip);
+    });
+    // Insert between messages container and input area
+    const inputArea = document.querySelector('.chat-input-area');
+    const parent = inputArea.parentNode;
+    parent.insertBefore(quickDiv, inputArea);
+  }
+
+  // ---------- Reset full conversation & state ----------
+  function resetConversation() {
+    if (isBotResponding) return;
+    // Clear messages container
+    messagesContainer.innerHTML = '';
+    // Reset context & tempBooking
+    chatContext = null;
+    tempBooking = { datetime: null, contact: null };
+    // Add welcome message
+    const welcomeMsg = "🦷 **Hello! Welcome to SmileCare Dental Clinic.** 😁<br><br>I'm your virtual assistant. I can help with:<br>✅ Appointment booking<br>✅ Office hours & location<br>✅ Services & pricing<br>✅ Insurance & emergencies<br><br>How can I assist you today?";
+    addMessage(welcomeMsg, 'bot', true);
+    // Also provide initial suggestion: quick options not needed but good.
+    scrollToBottom();
+    setInputEnabled(true);
+    isBotResponding = false;
+    removeTypingIndicator();
+    userInput.focus();
+  }
+
+  // ---------- Event Listeners ----------
+  sendBtn.addEventListener('click', sendUserMessage);
+  userInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !isBotResponding && userInput.value.trim() !== "") {
+      sendUserMessage();
     }
   });
+  resetBtn.addEventListener('click', resetConversation);
 
-  // Initial greeting
-  window.onload = () => {
-    botReply("Hello, thank you for calling Healthcare on Collins. How can I help you today?");
-  };
+  // ---------- Initialize chatbot ----------
+  function init() {
+    buildQuickRepliesPanel();   // adds chip bar
+    resetConversation();        // sets welcome, clears context
+  }
+
+  init();
 </script>
-
 </body>
 </html>
